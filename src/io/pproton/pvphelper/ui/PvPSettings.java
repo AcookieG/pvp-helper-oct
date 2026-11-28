@@ -4,6 +4,7 @@ import arc.*;
 import arc.scene.ui.layout.*;
 import arc.util.*;
 import io.pproton.pvphelper.features.*;
+import io.pproton.pvphelper.wheel.*;
 import mindustry.gen.*;
 import mindustry.ui.*;
 import mindustry.ui.dialogs.SettingsMenuDialog.*;
@@ -42,6 +43,14 @@ public class PvPSettings{
             }
 
             table.pref(new ButtonSetting("pvphelper-edit-hud", Icon.move, HudEditor::open));
+            table.sliderPref(WheelSettings.wheelScaleSetting, WheelSettings.uiScale(), WheelSettings.scaleMin, WheelSettings.scaleMax, WheelSettings.scaleStep, value -> value + "%");
+            table.sliderPref(WheelSettings.tileScaleSetting, WheelSettings.uiScale(), WheelSettings.scaleMin, WheelSettings.scaleMax, WheelSettings.scaleStep, value -> value + "%");
+            table.sliderPref(WheelSettings.columnsSetting, WheelSettings.gridDef, WheelSettings.gridMin, WheelSettings.gridMax, 1, value -> value + "");
+            table.sliderPref(WheelSettings.rowsSetting, WheelSettings.gridDef, WheelSettings.gridMin, WheelSettings.gridMax, 1, value -> value + "");
+            table.checkPref(WheelSettings.scrollbarSetting, WheelSettings.scrollbarDef);
+            table.pref(new ChoiceSetting(WheelSettings.namesSetting, WheelSettings.namesDef, WheelSettings.nameModes));
+            table.pref(new ChoiceSetting(WheelSettings.selectSetting, WheelSettings.selectDef, WheelSettings.selectModes));
+            table.pref(new ButtonSetting("pvphelper-edit-wheel", Icon.paste, WheelEditor::open));
         });
     }
 

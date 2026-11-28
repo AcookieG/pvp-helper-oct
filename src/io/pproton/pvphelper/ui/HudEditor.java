@@ -109,8 +109,8 @@ public class HudEditor extends Dialog{
         toolbar.defaults().pad(4f);
         toolbar.add("@pvphelper.editor.hint").color(Pal.lightishGray).padRight(12f);
         toolbar.check("@pvphelper.editor.snap", Core.settings.getBool(snapSetting, snapDef), value -> Core.settings.put(snapSetting, value)).padRight(8f);
-        toolbar.button("@pvphelper.editor.reset", Icon.refresh, Styles.flatt, this::resetLayout).height(44f).width(190f);
-        toolbar.button("@pvphelper.editor.done", Icon.ok, Styles.flatt, this::hide).height(44f).width(150f);
+        toolbar.button("@pvphelper.editor.reset", Icon.refresh, Styles.flatt, this::resetLayout).marginLeft(12f).marginRight(12f).height(44f).width(190f);
+        toolbar.button("@pvphelper.editor.done", Icon.ok, Styles.flatt, this::hide).marginLeft(12f).marginRight(12f).height(44f).width(150f);
         add(toolbar).pad(12f);
         top();
 
@@ -340,12 +340,12 @@ public class HudEditor extends Dialog{
         m.button("@pvphelper.editor.units", Icon.units, Styles.flatt, () -> {
             //replaces this menu, at the same spot
             openMenu(Core.bundle.get("pvphelper.editor.units"), this::unitsMenu, menuX, menuY);
-        }).growX().height(40f).padTop(6f).row();
+        }).marginLeft(12f).marginRight(12f).growX().height(40f).padTop(6f).row();
 
         m.button("@pvphelper.editor.reset-position", Icon.refresh, Styles.flatt, () -> {
             MinimapPosition.position.reset();
             closeMenu();
-        }).growX().height(40f).row();
+        }).marginLeft(12f).marginRight(12f).growX().height(40f).row();
     }
 
     private void unitsMenu(Table m){
@@ -365,7 +365,7 @@ public class HudEditor extends Dialog{
 
         m.button("@pvphelper.editor.back", Icon.left, Styles.flatt, () -> {
             openMenu(Core.bundle.get("pvphelper.editor.minimap"), this::minimapMenu, menuX, menuY);
-        }).growX().height(40f).padTop(6f).row();
+        }).marginLeft(12f).marginRight(12f).growX().height(40f).padTop(6f).row();
     }
 
     private void schematicsMenu(Table m){
@@ -378,7 +378,7 @@ public class HudEditor extends Dialog{
         m.button("@pvphelper.editor.reset-position", Icon.refresh, Styles.flatt, () -> {
             EuiSchematics.position.reset();
             closeMenu();
-        }).growX().height(40f).padTop(6f).row();
+        }).marginLeft(12f).marginRight(12f).growX().height(40f).padTop(6f).row();
     }
 
     //endregion
