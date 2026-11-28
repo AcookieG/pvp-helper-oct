@@ -1,0 +1,24 @@
+#the mod name as displayed in-game
+displayName: "PvP Helper"
+
+#the internal name of the mod (mod ID and sprite prefix: pvp-helper-<sprite>)
+name: "pvp-helper"
+
+author: "pproton"
+
+#the fully qualified main class of the mod
+main: "io.pproton.pvphelper.PvPHelper"
+
+#the mod description as seen in the mod dialog
+description: "A client-side training aid for Mindustry PvP. Helps you learn to read the match, manage your economy and army, and make better decisions under pressure. Works on vanilla servers: it adds no content and only changes what you see."
+
+version: 0.1.0
+
+#the minimum game build required to run this mod
+minGameVersion: 160.3
+
+#client-side only: does not need to be installed on the server, and does not affect multiplayer compatibility
+hidden: true
+
+#this is a java mod
+java: true
