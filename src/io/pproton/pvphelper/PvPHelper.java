@@ -2,6 +2,8 @@ package io.pproton.pvphelper;
 
 import arc.*;
 import arc.util.*;
+import io.pproton.pvphelper.features.*;
+import io.pproton.pvphelper.ui.*;
 import mindustry.game.EventType.*;
 import mindustry.mod.*;
 
@@ -19,7 +21,12 @@ public class PvPHelper extends Mod{
         Log.info("[PvP Helper] Loaded.");
 
         Events.on(ClientLoadEvent.class, e -> {
-            //client is fully loaded; UI, settings and overlays will be set up here
+            EuiSchematics.init();
+            PvPSettings.init();
+            MinimapUnits.install();
+            MinimapScale.apply();
+            MinimapScrollZoom.apply();
+            MinimapPosition.init();
         });
     }
 }
