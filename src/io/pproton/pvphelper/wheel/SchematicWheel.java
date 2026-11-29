@@ -96,9 +96,9 @@ public class SchematicWheel{
         if(open) updateOpen();
     }
 
-    /** Conditions that must hold while the wheel is shown. */
+    /** Conditions that must hold while the wheel is shown. Input locks (cutscenes, Punishment Learning) close it. */
     private static boolean canStayOpen(){
-        return state.isGame() && ui.hudfrag.shown() && !Core.scene.hasDialog() && !Core.scene.hasField()
+        return state.isGame() && ui.hudfrag.shown() && !Core.scene.hasDialog() && !Core.scene.hasField() && !control.input.locked()
             && !ui.chatfrag.shown() && !ui.minimapfrag.shown();
     }
 

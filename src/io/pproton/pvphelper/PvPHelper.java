@@ -3,6 +3,7 @@ package io.pproton.pvphelper;
 import arc.*;
 import arc.util.*;
 import io.pproton.pvphelper.features.*;
+import io.pproton.pvphelper.punish.*;
 import io.pproton.pvphelper.ui.*;
 import io.pproton.pvphelper.wheel.*;
 import mindustry.game.EventType.*;
@@ -34,6 +35,7 @@ public class PvPHelper extends Mod{
             MinimapPosition.init();
             WheelKeys.load();
             SchematicWheel.init();
+            MinimapControl.init();
         });
     }
 }

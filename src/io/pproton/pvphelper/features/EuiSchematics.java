@@ -72,7 +72,12 @@ public class EuiSchematics{
         container.setFillParent(true);
         container.touchable = Touchable.childrenOnly;
         container.visible(() -> ui.hudfrag.shown());
-        ui.hudGroup.addChild(container);
+        //below the chat, like the rest of the HUD, so full-screen layers placed before the chat (Minimap Control) cover it
+        if(ui.chatfrag.parent == ui.hudGroup){
+            ui.hudGroup.addChildBefore(ui.chatfrag, container);
+        }else{
+            ui.hudGroup.addChild(container);
+        }
 
         Events.run(Trigger.update, EuiSchematics::update);
     }
