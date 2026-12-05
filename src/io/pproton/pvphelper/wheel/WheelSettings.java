@@ -14,6 +14,8 @@ public class WheelSettings{
     public static final String tileScaleSetting = "pvphelper-wheel-tile-scale";
     public static final int scaleMin = 25, scaleMax = 400, scaleStep = 5;
 
+    public static final String wheelSidesSetting = "pvphelper-wheel-sides";
+
     /** Size of a bundle's schematic grid: columns, and rows shown before it scrolls. */
     public static final String columnsSetting = "pvphelper-wheel-columns", rowsSetting = "pvphelper-wheel-rows";
     public static final int gridDef = 4, gridMin = 2, gridMax = 5;

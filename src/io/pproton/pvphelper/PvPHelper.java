@@ -26,16 +26,10 @@ public class PvPHelper extends Mod{
         WheelKeys.register();
 
         Events.on(ClientLoadEvent.class, e -> {
-            EuiSchematics.init();
             WheelSettings.init();
             PvPSettings.init();
-            MinimapUnits.install();
-            MinimapScale.apply();
-            MinimapScrollZoom.apply();
-            MinimapPosition.init();
             WheelKeys.load();
             SchematicWheel.init();
-            MinimapControl.init();
         });
     }
 }

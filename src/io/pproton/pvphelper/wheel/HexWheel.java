@@ -149,7 +149,7 @@ public class HexWheel extends Element{
 
         Draw.color(background, background.a * parentAlpha);
         Lines.stroke(stroke);
-        Lines.poly(cx, cy, 6, r);
+        Lines.poly(cx, cy, wheelSidesSetting, r);
 
         int lit = selected >= 0 ? selected : hovered;
         if(lit >= 0){

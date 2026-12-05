@@ -24,30 +24,8 @@ public class PvPSettings{
     public static void init(){
         ui.settings.addCategory(Core.bundle.get("pvphelper.settings.category", "PvP Helper"), Icon.modePvp, table -> {
             PvPSettings.table = table;
-
-            table.sliderPref(MinimapScale.setting, MinimapScale.def, MinimapScale.min, MinimapScale.max, MinimapScale.step,
-                value -> value + "%", MinimapScale::apply);
-
-            table.checkPref(MinimapScrollZoom.setting, MinimapScrollZoom.def, MinimapScrollZoom::apply);
-
-            table.checkPref(MinimapViewBox.setting, MinimapViewBox.def);
-            table.checkPref(MinimapViewBox.liveSetting, MinimapViewBox.liveDef);
-
-            table.sliderPref(MinimapUnits.scaleSetting, MinimapUnits.scaleDef, MinimapUnits.scaleMin, MinimapUnits.scaleMax, MinimapUnits.scaleStep, value -> value + "%");
-            table.sliderPref(MinimapUnits.brightnessSetting, MinimapUnits.colorDef, MinimapUnits.colorMin, MinimapUnits.colorMax, MinimapUnits.colorStep, value -> value + "%");
-            table.sliderPref(MinimapUnits.saturationSetting, MinimapUnits.colorDef, MinimapUnits.colorMin, MinimapUnits.colorMax, MinimapUnits.colorStep, value -> value + "%");
-            table.checkPref(MinimapUnits.outlineSetting, MinimapUnits.outlineDef);
-            table.pref(new ChoiceSetting(MinimapUnits.outlineColorSetting, MinimapUnits.outlineColorDef, MinimapUnits.outlineColors));
-            table.checkPref(MinimapUnits.fixedZoomSetting, MinimapUnits.fixedZoomDef);
-
-            table.checkPref(MinimapUnits.namesSetting, MinimapUnits.namesDef);
-            table.sliderPref(MinimapUnits.nameSizeSetting, MinimapUnits.nameSizeDef, MinimapUnits.nameSizeMin, MinimapUnits.nameSizeMax, MinimapUnits.nameSizeStep, value -> value + "%");
-
-            if(EuiSchematics.present()){
-                table.checkPref(EuiSchematics.pinSetting, EuiSchematics.pinDef);
-            }
-
             table.pref(new ButtonSetting("pvphelper-edit-hud", Icon.move, HudEditor::open));
+            table.sliderPref(WheelSettings.wheelSidesSetting, WheelSettings.HexWheel(), 3, 12, 1, value -> value + "");
             table.sliderPref(WheelSettings.wheelScaleSetting, WheelSettings.uiScale(), WheelSettings.scaleMin, WheelSettings.scaleMax, WheelSettings.scaleStep, value -> value + "%");
             table.sliderPref(WheelSettings.tileScaleSetting, WheelSettings.uiScale(), WheelSettings.scaleMin, WheelSettings.scaleMax, WheelSettings.scaleStep, value -> value + "%");
             table.sliderPref(WheelSettings.columnsSetting, WheelSettings.gridDef, WheelSettings.gridMin, WheelSettings.gridMax, 1, value -> value + "");
@@ -56,33 +34,7 @@ public class PvPSettings{
             table.pref(new ChoiceSetting(WheelSettings.namesSetting, WheelSettings.namesDef, WheelSettings.nameModes));
             table.pref(new ChoiceSetting(WheelSettings.selectSetting, WheelSettings.selectDef, WheelSettings.selectModes));
             table.pref(new ButtonSetting("pvphelper-edit-wheel", Icon.paste, WheelEditor::open));
-
-            addPunishment(table);
         });
-    }
-
-    /** "Punishment Learning" and its functions, as collapsible sections. */
-    private static void addPunishment(SettingsTable table){
-        Section punish = new Section("pvphelper-section-punish", 0, () -> true, null);
-        Section minimap = new Section("pvphelper-section-minimapctl", 1, punish::isOpen,
-            () -> Core.bundle.get(MinimapControl.enabled() ? "pvphelper.state.on" : "pvphelper.state.off"));
-        table.pref(punish);
-        table.pref(minimap);
-
-        Boolp inMinimap = () -> punish.isOpen() && minimap.isOpen();
-        Boolp screamer = () -> inMinimap.get() && MinimapControl.screamer();
-        Boolp dimming = () -> inMinimap.get() && !MinimapControl.screamer();
-
-        Core.settings.defaults(MinimapControl.enabledSetting, MinimapControl.enabledDef);
-        nest(table, 2, inMinimap, new CheckSetting(MinimapControl.enabledSetting, MinimapControl.enabledDef, null));
-        nest(table, 2, inMinimap, new ChoiceSetting(MinimapControl.modeSetting, MinimapControl.modeDef, MinimapControl.modes, PvPSettings::refreshLater));
-        nest(table, 2, inMinimap, slider(MinimapControl.intervalSetting, MinimapControl.intervalDef, MinimapControl.intervalMin, MinimapControl.intervalMax, 1, PvPSettings::seconds));
-
-        nest(table, 2, screamer, new FileSetting(MinimapControl.imageSetting, true));
-        nest(table, 2, screamer, new FileSetting(MinimapControl.soundSetting, false));
-        nest(table, 2, screamer, slider(MinimapControl.volumeSetting, MinimapControl.volumeDef, MinimapControl.volumeMin, MinimapControl.volumeMax, MinimapControl.volumeStep, value -> value + "%"));
-
-        nest(table, 2, dimming, slider(MinimapControl.fadeSetting, MinimapControl.fadeDef, MinimapControl.fadeMin, MinimapControl.fadeMax, 1, PvPSettings::seconds));
     }
 
     private static String seconds(int value){
